@@ -18,7 +18,16 @@ from custom_components.domoticz_sync.catalog_storage import (  # noqa: E402
     HomeAssistantBinaryCatalogStorage,
     HomeAssistantCatalogStorage,
 )
-from custom_components.domoticz_sync.core import CatalogStorageError  # noqa: E402
+from custom_components.domoticz_sync.core import (  # noqa: E402
+    Capability,
+    CapabilityKind,
+    CatalogStorageError,
+    CompoundCapability,
+    SourceIdentity,
+    TargetCatalog,
+    TargetRecord,
+    catalog_to_document,
+)
 
 ENTRY_ID = "entry-1"
 DESTINATION_ID = "domoticz-destination-1"
@@ -123,6 +132,54 @@ async def test_binary_catalog_uses_an_independent_storage_namespace(
 
     assert await numeric.async_load() == CATALOG
     assert await binary.async_load() == binary_catalog
+
+
+async def test_catalogs_round_trip_selectors_and_compounds(
+    hass: HomeAssistant,
+) -> None:
+    """The catalog can reserve and reload targets for both export routes."""
+    selector = Capability(
+        SourceIdentity("home_assistant", "instance-1", "selector", "state"),
+        CapabilityKind.TEXT,
+        "Seat heating",
+        "off",
+        semantic="selector",
+        options=("off", "low", "high"),
+    )
+    compound = CompoundCapability(
+        SourceIdentity("home_assistant", "instance-1", "climate", "temp_hum"),
+        "Temperature and humidity",
+        (
+            Capability(
+                SourceIdentity("home_assistant", "instance-1", "temp", "state"),
+                CapabilityKind.NUMERIC,
+                "Temperature",
+                21.5,
+                semantic="temperature",
+                unit="celsius",
+            ),
+            Capability(
+                SourceIdentity("home_assistant", "instance-1", "hum", "state"),
+                CapabilityKind.NUMERIC,
+                "Humidity",
+                48.0,
+                semantic="humidity",
+                unit="percent",
+            ),
+        ),
+    )
+
+    for storage_class, capability in (
+        (HomeAssistantBinaryCatalogStorage, selector),
+        (HomeAssistantCatalogStorage, compound),
+    ):
+        storage = storage_class(hass, entry_id=ENTRY_ID, destination_id=DESTINATION_ID)
+        for pending in (True, False):
+            document = catalog_to_document(
+                TargetCatalog([TargetRecord("target-1", capability, pending=pending)])
+            )
+            await storage.async_save(document)
+            assert await storage.async_load() == document
 
 
 @pytest.mark.parametrize(

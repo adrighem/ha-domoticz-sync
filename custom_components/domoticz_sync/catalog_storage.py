@@ -23,7 +23,7 @@ class HomeAssistantCatalogStorage:
     """Persist one destination's target catalog in Home Assistant storage."""
 
     _storage_key_prefix = _STORAGE_KEY_PREFIX
-    _capability_kind = CapabilityKind.NUMERIC
+    _capability_kinds = frozenset({CapabilityKind.NUMERIC, CapabilityKind.COMPOUND})
 
     def __init__(
         self,
@@ -152,10 +152,10 @@ class HomeAssistantCatalogStorage:
             raise CatalogStorageError("target catalog storage is unavailable")
 
     def _validate_catalog(self, document: object) -> None:
-        """Require every record to belong to this storage capability kind."""
+        """Require every record to belong to this catalog's export route."""
         catalog = catalog_from_document(document)
         if any(
-            record.capability.kind is not self._capability_kind
+            record.capability.kind not in self._capability_kinds
             for record in catalog.records
         ):
             raise ValueError("catalog contains an unexpected capability kind")
@@ -167,10 +167,10 @@ class HomeAssistantCatalogStorage:
 
 
 class HomeAssistantBinaryCatalogStorage(HomeAssistantCatalogStorage):
-    """Persist one destination's binary target catalog separately."""
+    """Persist one destination's binary and selector target catalog separately."""
 
     _storage_key_prefix = _BINARY_STORAGE_KEY_PREFIX
-    _capability_kind = CapabilityKind.BINARY
+    _capability_kinds = frozenset({CapabilityKind.BINARY, CapabilityKind.TEXT})
 
 
 def _validate_namespace_id(value: object, field: str) -> str:
