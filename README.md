@@ -39,19 +39,25 @@ a rolling update, but matching versions are the tested combination.
 This installation is required whether you want to import Domoticz devices,
 export Home Assistant entities, or do both.
 
-### Install with HACS
+### Install from Marketplace (Home Assistant 2026.11 or newer)
 
-[![Open your Home Assistant instance and add this repository to HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=adrighem&repository=ha-domoticz-sync&category=integration)
+[![Open Domoticz Sync in Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=adrighem&repository=ha-domoticz-sync&category=integration)
 
-If the button does not add the repository:
+1. Open **Settings > Marketplace**.
+2. Search for **Domoticz Sync**, open its page, and select **Install**.
+3. Follow the setup prompt or [add the integration](#add-the-integration) later.
+
+If you already installed Domoticz Sync through HACS, Home Assistant moves it
+to Marketplace automatically when you upgrade to 2026.11 or newer. Your
+installation and update entity carry over.
+
+### Install with HACS (Home Assistant 2026.6 through 2026.10)
 
 1. Open HACS in Home Assistant.
-2. Open the three-dot menu and choose **Custom repositories**.
-3. Add `https://github.com/adrighem/ha-domoticz-sync` as an **Integration**.
-4. Find **Domoticz Sync** in HACS and download the latest release.
-5. Restart Home Assistant.
+2. Search for **Domoticz Sync** and download the latest compatible release.
+3. Restart Home Assistant.
 
-### Install without HACS
+### Install manually
 
 1. Download the release archive for the version you want to install.
 2. Copy `custom_components/domoticz_sync` into
@@ -435,8 +441,10 @@ Updating one does not update the other.
 
 ### Update Home Assistant
 
+- With Marketplace, install the Domoticz Sync update under **Settings > Updates**
+  and restart Home Assistant when prompted.
 - With HACS, install the new Domoticz Sync release and restart Home Assistant.
-- Without HACS, replace `/config/custom_components/domoticz_sync` with the
+- For a manual installation, replace `/config/custom_components/domoticz_sync` with the
   folder from the new release and restart Home Assistant.
 
 ### Update Domoticz
@@ -515,8 +523,9 @@ logs.
 
 #### Confirm matching tags
 
-1. Confirm that HACS and PyPluginStore report the same release, or that both
-   manual installations use the same Git tag or release archive.
+1. Confirm that both installations use the same release. Check Marketplace or
+   HACS for Home Assistant, PyPluginStore for Domoticz, or the Git tag or release
+   archive for manual installations.
 2. Confirm that the Domoticz log reports
    `Authenticated Home Assistant connection is ready` with protocol v2 and the
    expected inventory, continuous, numeric, and binary feature names.

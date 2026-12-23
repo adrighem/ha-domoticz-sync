@@ -1,10 +1,16 @@
 {
   "domain": "domoticz_sync",
   "name": "Domoticz Sync",
+  "categories": [
+    "hubs_protocols.smart_home_hubs"
+  ],
   "codeowners": [
     "@adrighem"
   ],
   "config_flow": true,
+  "connectivity": [
+    "network"
+  ],
   "dependencies": [
     "http"
   ],

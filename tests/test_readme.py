@@ -47,6 +47,22 @@ def test_readme_recommends_pypluginstore_with_manual_fallback() -> None:
     assert readme.index(recommended_update) < readme.index(manual_update)
 
 
+def test_readme_covers_marketplace_and_legacy_hacs() -> None:
+    """Both supported Home Assistant release ranges have an installation path."""
+    readme = README.read_text(encoding="utf-8")
+    marketplace = "### Install from Marketplace (Home Assistant 2026.11 or newer)"
+    hacs = "### Install with HACS (Home Assistant 2026.6 through 2026.10)"
+    manual = "### Install manually"
+
+    assert readme.index(marketplace) < readme.index(hacs) < readme.index(manual)
+    assert (
+        "https://my.home-assistant.io/redirect/marketplace_repository/"
+        "?owner=adrighem&repository=ha-domoticz-sync&category=integration"
+    ) in readme
+    assert "**Settings > Marketplace**" in readme
+    assert "**Settings > Updates**" in readme
+
+
 def test_upgrade_docs_cover_both_orders_and_matching_tags() -> None:
     """Operators get explicit checks for every supported update sequence."""
     readme = README.read_text(encoding="utf-8")
