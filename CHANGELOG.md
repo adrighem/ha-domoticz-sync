@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 Release Please maintains this file from Conventional Commit messages.
 
+## [0.9.0](https://github.com/adrighem/ha-domoticz-sync/compare/v0.8.1...v0.9.0) (2026-12-23)
+
+
+### Features
+
+* add Home Assistant Marketplace metadata ([@adrighem](https://github.com/adrighem)) ([2d8e702](https://github.com/adrighem/ha-domoticz-sync/commit/2d8e702090564be316113e85c0e51f9558574e89))
+
+
+### Bug Fixes
+
+* persist selector and compound export targets ([@adrighem](https://github.com/adrighem)) ([c69b4e8](https://github.com/adrighem/ha-domoticz-sync/commit/c69b4e83e9bd5f3351f22d80e6b4fb8e7349e1cd))
+
 ## [0.8.1](https://github.com/adrighem/ha-domoticz-sync/compare/v0.8.0...v0.8.1) (2026-10-07)
 
 
